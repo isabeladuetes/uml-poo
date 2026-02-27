@@ -1,5 +1,5 @@
 class Personagem {
-    #vida;
+    #vida; 
     constructor(nome, poderDeAtaque) {
         this.nome = nome;
         this.poderDeAtaque = poderDeAtaque;
@@ -33,7 +33,7 @@ class Guerreiro extends Personagem {
 
     atacar(inimigo) {
         let danoTotal = this.poderDeAtaque + this.forca;
-        console.log(`${this.nome} atacou seu alvo com um golpe de arco e flecha!`);
+        console.log(`${this.nome} atacou seu alvo com um golpe de espada!`);
         inimigo.receberDano(danoTotal);
     }
 }
@@ -46,20 +46,30 @@ class Mago extends Personagem {
 
     atacar(inimigo) {
         const danoTotal = this.poderDeAtaque + this.magia * 3;
-        console.log(`${this.nome} atacaou seu alvo com um golpe de mágia poderosa!`);
+        console.log(`${this.nome} atacou seu alvo com um golpe de mágica poderosa!`);
         inimigo.receberDano(danoTotal);
     }
 }
 
-//Personagens
-const heroi = new Guerreiro('Marcelo, o soldado', 50, 20);
-const vilao = new Mago('Fabricio, o poder do mal', 15, 18);
+// Personagens
+const guerreiro = new Guerreiro('Marcelo, o soldado', 50, 20);
+const mago = new Mago('Fabrício, o poder do mal', 15, 18);
 
-heroi.exibirStatus();
-vilao.exibirStatus();
+// Consoles
+console.log(mago.exibirStatus());
+console.log(guerreiro.exibirStatus());
 
-heroi.atacar(vilao);
-vilao.atacar(heroi);
+console.log('------');
 
-heroi.exibirStatus();
-vilao.exibirStatus();
+// Guerreiro ataque
+guerreiro.atacar(mago);
+console.log(mago.exibirStatus());
+
+// Mago ataques
+mago.atacar(guerreiro);
+console.log(guerreiro.exibirStatus());
+
+// Fim
+console.log('------');
+console.log(mago.exibirStatus());
+console.log(guerreiro.exibirStatus());
